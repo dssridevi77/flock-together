@@ -1,0 +1,177 @@
+<!doctype html>
+<html>
+  <head>
+    <title>AI Poultry Monitoring Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <h2>🐔 FLOCK TOGETHER</h2>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/data">Add Farm Data</a>
+        <a href="/about">About & Poultry Guide</a>
+        <a href="/logout">Logout</a>
+      </div>
+
+      <!-- MAIN -->
+      <div class="main">
+        <h1>AI Poultry Monitoring Dashboard</h1>
+        <a href="/report" class="report-btn">Download Farm Report (PDF)</a>
+
+        {% if high_risk_count > 0 %}
+        <div class="risk-alert">⚠ HIGH RISK DETECTED IN YOUR FARM DATA</div>
+        {% endif %}
+
+        <!-- STATS -->
+        <div class="stats">
+          <div class="stat-card">
+            <h3>Total Records</h3>
+            <p>{{ data|length }}</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Total Eggs</h3>
+            <p>{{ total_eggs }}</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Average FCR</h3>
+            <p>
+              {% if data|length > 0 %} {{ ((data|map(attribute=5)|sum) /
+              data|length)|round(2) }} {% else %} 0 {% endif %}
+            </p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Total Mortality</h3>
+            <p>{{ total_mortality }}</p>
+          </div>
+        </div>
+
+        <!-- AI SUGGESTION -->
+        <div class="card" style="margin-top: 20px">
+          <h2>🤖 AI Suggestions</h2>
+          <p>{{ ai_suggestion }}</p>
+        </div>
+
+        <!-- CHARTS -->
+        <div class="grid">
+          <div class="card">
+            <h3>Egg Production</h3>
+            <canvas id="eggChart"></canvas>
+          </div>
+
+          <div class="card">
+            <h3>Feed Conversion Ratio</h3>
+            <canvas id="fcrChart"></canvas>
+          </div>
+
+          <div class="card">
+            <h3>Mortality Trend</h3>
+            <canvas id="mortChart"></canvas>
+          </div>
+
+          <div class="card">
+            <h3>Disease Risk</h3>
+            <canvas id="riskChart"></canvas>
+          </div>
+        </div>
+
+        <!-- TABLE -->
+        <h2>Recent Farm Data</h2>
+
+        <table>
+          <tr>
+            <th>Feed</th>
+            <th>Weight</th>
+            <th>Eggs</th>
+            <th>Mortality</th>
+            <th>FCR</th>
+            <th>Risk</th>
+          </tr>
+
+          {% for row in data[-10:] %}
+          <tr>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{{ "%.2f"|format(row[5]) }}</td>
+            <td>
+              {% if row[6] == "Low Risk" %}
+              <span class="low">Low Risk</span>
+              {% elif row[6] == "Medium Risk" %}
+              <span class="medium">Medium Risk</span>
+              {% elif row[6] == "Normal" %}
+              <span class="normal">Normal</span>
+              {% else %}
+              <span class="high">High Risk</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+
+    <!-- ✅ FIXED CHART JS -->
+    <script>
+
+      const labels = {{ data|map(attribute=0)|list|tojson }};
+      const eggs = {{ data|map(attribute=3)|list|tojson }};
+      const fcr = {{ data|map(attribute=5)|list|tojson }};
+      const mortality = {{ data|map(attribute=4)|list|tojson }};
+
+      let low = 0, medium = 0, high = 0;
+
+      {% for row in data %}
+        {% if row[6] == "Low Risk" or row[6] == "Normal" %}
+          low++;
+        {% elif row[6] == "Medium Risk" %}
+          medium++;
+        {% else %}
+          high++;
+        {% endif %}
+      {% endfor %}
+
+      new Chart(document.getElementById("eggChart"), {
+        type: "line",
+        data: {
+          labels: labels,
+          datasets: [{ label: "Egg Production", data: eggs }]
+        }
+      });
+
+      new Chart(document.getElementById("fcrChart"), {
+        type: "bar",
+        data: {
+          labels: labels,
+          datasets: [{ label: "FCR", data: fcr }]
+        }
+      });
+
+      new Chart(document.getElementById("mortChart"), {
+        type: "line",
+        data: {
+          labels: labels,
+          datasets: [{ label: "Mortality", data: mortality }]
+        }
+      });
+
+      new Chart(document.getElementById("riskChart"), {
+        type: "pie",
+        data: {
+          labels: ["Low", "Medium", "High"],
+          datasets: [{ data: [low, medium, high] }]
+        }
+      });
+    </script>
+  </body>
+</html>

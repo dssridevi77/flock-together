@@ -1,0 +1,142 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Admin Dashboard</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6fb;
+        margin: 0;
+        padding: 0;
+      }
+
+      h1 {
+        text-align: center;
+        margin-top: 30px;
+      }
+
+      /* CARD SECTION */
+      .cards {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 40px;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        width: 220px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .card h2 {
+        margin: 0;
+        font-size: 32px;
+        color: #3498db;
+      }
+
+      .card p {
+        margin-top: 10px;
+        font-size: 16px;
+        color: #555;
+      }
+
+      /* BUTTON LINKS */
+      .links {
+        text-align: center;
+        margin-top: 40px;
+      }
+
+      .links a {
+        display: inline-block;
+        margin: 10px;
+        padding: 12px 25px;
+        background: #3498db;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .links a:hover {
+        background: #2c80b4;
+      }
+
+      /* LOGOUT BUTTON */
+      .logout-container {
+        text-align: center;
+        margin-top: 30px;
+      }
+
+      .logout-btn {
+        background: #e74c3c;
+        padding: 12px 30px;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .logout-btn:hover {
+        background: #c0392b;
+      }
+
+      /* OPTIONAL ALERT BOX */
+      .alert-box {
+        width: 60%;
+        margin: 30px auto;
+        padding: 15px;
+        background: #ffe6e6;
+        color: #c0392b;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>⚙ Admin Dashboard</h1>
+
+    <!-- OPTIONAL ALERT IF HIGH RISK EXISTS -->
+    {% if high_risk > 0 %}
+    <div class="alert-box">⚠ {{high_risk}} High Risk Farm Records Detected</div>
+    {% endif %}
+
+    <!-- CARDS -->
+    <div class="cards">
+      <div class="card">
+        <h2>{{ total_users }}</h2>
+        <p>Total Users</p>
+      </div>
+
+      <div class="card">
+        <h2>{{ total_farms }}</h2>
+        <p>Total Farm Records</p>
+      </div>
+
+      <div class="card">
+        <h2>{{ high_risk }}</h2>
+        <p>High Risk Records</p>
+      </div>
+    </div>
+
+    <!-- NAVIGATION LINKS -->
+    <div class="links">
+      <a href="/view_users">👤 View Users</a>
+      <a href="/view_farm_data">🐔 View Farm Data</a>
+    </div>
+
+    <!-- LOGOUT -->
+    <div class="logout-container">
+      <a href="/admin_logout" class="logout-btn">Logout</a>
+    </div>
+  </body>
+</html>

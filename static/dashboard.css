@@ -1,0 +1,100 @@
+/* Page background */
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg,#eef5ff,#f7fbff);
+}
+
+/* Title */
+h1{
+    text-align:center;
+    color:#2c3e50;
+    margin-top:20px;
+}
+
+/* Main container */
+.container{
+    width:90%;
+    margin:auto;
+}
+
+/* Chart cards (does NOT change size of charts) */
+.card{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    margin-bottom:20px;
+}
+
+/* Card titles */
+.card h3{
+    color:#34495e;
+    margin-bottom:10px;
+}
+
+/* Table styling */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+th{
+    background:#3498db;
+    color:white;
+    padding:10px;
+}
+
+td{
+    padding:10px;
+    text-align:center;
+}
+
+tr:nth-child(even){
+    background:#f2f6fc;
+}
+
+/* Risk colors */
+.low{
+    color:#2ecc71;
+    font-weight:bold;
+}
+
+.medium{
+    color:#f1c40f;
+    font-weight:bold;
+}
+
+.high{
+    color:#e74c3c;
+    font-weight:bold;
+}
+
+.normal{
+    color:#3498db;
+    font-weight:bold;
+}
+
+/* Report button */
+.report-btn{
+    background:#3498db;
+    color:white;
+    padding:8px 14px;
+    border-radius:6px;
+    text-decoration:none;
+}
+
+.report-btn:hover{
+    background:#2c80b4;
+}
+
+/* small hover animation */
+.card:hover{
+    transform:translateY(-3px);
+    transition:0.2s;
+}

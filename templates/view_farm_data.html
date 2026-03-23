@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Farm Data Records</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6fb;
+        padding: 40px;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      table {
+        width: 95%;
+        margin: auto;
+        border-collapse: collapse;
+        background: white;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      th,
+      td {
+        padding: 12px;
+        border: 1px solid #ddd;
+        text-align: center;
+      }
+
+      th {
+        background: #3498db;
+        color: white;
+      }
+
+      tr:nth-child(even) {
+        background: #f2f2f2;
+      }
+
+      .delete-btn {
+        color: red;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .delete-btn:hover {
+        text-decoration: underline;
+      }
+
+      .back-btn {
+        display: block;
+        width: 200px;
+        margin: 30px auto;
+        text-align: center;
+        padding: 10px;
+        background: #3498db;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1 style="text-align: center">🐔 Farm Data by Farmer</h1>
+
+    {% for email,data in farm_data.items() %}
+
+    <h2>{{ email }}</h2>
+
+    <table border="1">
+      <tr>
+        <th>Feed</th>
+        <th>Weight</th>
+        <th>Eggs</th>
+        <th>Mortality</th>
+        <th>FCR</th>
+        <th>Risk</th>
+      </tr>
+
+      {% for farm in data %}
+      <tr>
+        <td>{{ farm[1] }}</td>
+        <td>{{ farm[2] }}</td>
+        <td>{{ farm[3] }}</td>
+        <td>{{ farm[4] }}</td>
+        <td>{{ farm[5] }}</td>
+        <td>{{ farm[6] }}</td>
+      </tr>
+
+      {% endfor %}
+    </table>
+
+    <br /><br />
+
+    {% endfor %}
+
+    <a href="/admin_dashboard" class="back-btn"> ⬅ Back to Admin Dashboard </a>
+  </body>
+</html>
